@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopMall Admin - Product Management</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="header-top">
+            <div class="store-logo">
+                <span class="logo-icon">📦</span>
+                <span>ShopMall Admin Panel</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="#" class="nav-link active">Products</a>
+                <a href="#" class="nav-link">Inventory</a>
+                <a href="#" class="nav-link">Orders</a>
+                <a href="#" class="nav-link">Reports</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-section">
+                <h3>Dashboard</h3>
+                <ul class="sidebar-menu">
+                    <li class="menu-item active">
+                        <span>📊</span>
+                        Overview
+                    </li>
+                    <li class="menu-item">
+                        <span>📦</span>
+                        Product Management
+                    </li>
+                    <li class="menu-item">
+                        <span>📋</span>
+                        Inventory & Stock
+                    </li>
+                    <li class="menu-item">
+                        <span>🛒</span>
+                        Orders
+                    </li>
+                    <li class="menu-item">
+                        <span>📈</span>
+                        Analytics
+                    </li>
+                    <li class="menu-item">
+                        <span>⚙️</span>
+                        Settings
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Statistics -->
+            <section class="stats-section">
+                <div class="section-header">
+                    <h1>Product Management Dashboard</h1>
+                    <button class="btn btn-refresh" onclick="loadProducts()">
+                        🔄 Refresh Data
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalProducts">0</div>
+                            <div class="stat-label">Total Products</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="inStockProducts">0</div>
+                            <div class="stat-label">In Stock Products</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="outOfStockProducts">0</div>
+                            <div class="stat-label">Out of Stock Products</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalValue">$0</div>
+                            <div class="stat-label">Total Value</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Product Form -->
+            <section class="form-section">
+                <div class="section-card">
+                    <div class="card-header">
+                        <h2>Add New Product</h2>
+                        <span class="card-badge">New</span>
+                    </div>
+                    <form id="addProductForm" class="product-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Product Name *</label>
+                                <input type="text" id="name" name="name" required 
+                                       placeholder="Enter product name...">
+                                <span class="error-message" id="nameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="price">Price ($) *</label>
+                                <input type="number" id="price" name="price" step="0.01" min="0.01" required 
+                                       placeholder="0.00">
+                                <span class="error-message" id="priceError"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">Category *</label>
+                                <input type="text" id="category" name="category" required 
+                                       placeholder="Enter product category...">
+                                <span class="error-message" id="categoryError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="image">Image URL</label>
+                                <input type="url" id="image" name="image" 
+                                       placeholder="https://example.com/image.jpg">
+                                <span class="error-message" id="imageError"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label for="inStock">
+                                <input type="checkbox" id="inStock" name="inStock" checked>
+                                <span class="checkmark"></span>
+                                Available for Sale
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span>➕</span>
+                                Add Product
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="clearForm()">
+                                <span>🧹</span>
+                                Clear Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Products List -->
+            <section class="products-section">
+                <div class="section-card">
+                    <div class="card-header">
+                        <h2>Current Products</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-outline" onclick="exportProducts()">
+                                <span>📥</span>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div id="loadingMessage" class="loading">
+                            <div class="loading-spinner"></div>
+                            Loading products...
+                        </div>
+                        
+                        <div id="productsTable" class="products-table">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Alert Messages -->
+    <div id="alert" class="alert"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
